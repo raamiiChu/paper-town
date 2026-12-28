@@ -34,6 +34,27 @@ deployed on Vercel. New packages go through the `add-dependency` skill.
   loaded with `dynamic(..., { ssr: false })`; the kit touches `window`,
   `document` and WebGL.
 
+## Internationalisation
+
+- next-intl with short locale prefixes in the URL: `/en/...` for `en-GB`
+  and `/zh/...` for `zh-TW`; `en-GB` is the default. `src/proxy.ts` redirects `/` and unprefixed paths
+  by the browser's `Accept-Language`.
+- Locales are configured in `src/i18n/routing.ts`; messages live in
+  `messages/en-GB.json` and `messages/zh-TW.json`, typed from the en-GB file.
+  Add every key to both files.
+- Never hard-code UI text in components: use `useTranslations` /
+  `getTranslations`, and the `Link` from `@/i18n/navigation`, not
+  `next/link`, so links keep the locale.
+- Every page and layout under `src/app/[locale]/` calls
+  `setRequestLocale(locale)` so it can be rendered statically.
+- Shared scene URLs carry no locale (`/editor#...`): the proxy sends each
+  visitor to their own language, and the browser keeps the `#` scene data
+  across the redirect.
+- English copy uses British spelling (colour, centre, initialise). Code
+  identifiers use American spelling (`color`, `center`) to match three.js,
+  CSS and the DOM.
+- Chinese copy uses Taiwanese Traditional Chinese with 「」 quotes.
+
 ## Commits
 
 - Author: Ramy Chu. Add the `Co-Authored-By` trailer for the agent that helped.

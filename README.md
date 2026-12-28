@@ -12,7 +12,8 @@ pnpm install
 pnpm dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000. It redirects to `/en` or `/zh` by your
+browser language.
 
 | Script           | What it does                              |
 | ---------------- | ----------------------------------------- |
@@ -24,7 +25,8 @@ Open http://localhost:3000.
 
 ## Stack
 
-Next.js (App Router), TypeScript, Tailwind CSS v4, Biome, pnpm, Vercel.
+Next.js (App Router), TypeScript, Tailwind CSS v4, next-intl (British English
+and Traditional Chinese), Biome, pnpm, Vercel.
 
 ## Credits
 
