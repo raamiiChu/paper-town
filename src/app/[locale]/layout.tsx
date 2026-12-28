@@ -36,7 +36,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   const locale = setupRouteLocale((await params).locale);
 
   return (
-    <html lang={locale}>
+    <html lang={locale} className="dark">
       <body className="antialiased">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>

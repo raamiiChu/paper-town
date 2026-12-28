@@ -1,11 +1,86 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-@theme {
-  --color-paper: #f7f1e4;
-  --color-ink: #3a291c;
+/* The app is always dark: <html> carries the `dark` class permanently, so
+   the `dark:` variants used by shadcn/ui components always apply. */
+@custom-variant dark (&:is(.dark *));
+
+/* Dusk palette from design draft C. `static` emits every variable even when
+   no utility uses it, because the shadcn variables below reference them. */
+@theme static {
+  --color-paper: oklch(17.5% 0.014 268);
+  --color-paper-2: oklch(21% 0.016 268);
+  --color-paper-3: oklch(25% 0.017 268);
+  --color-ink: oklch(96% 0.006 75);
+  --color-ink-2: oklch(85% 0.01 262);
+  --color-muted-ink: oklch(70% 0.016 262);
+  --color-rule: oklch(30% 0.016 266);
+  --color-periwinkle: oklch(77% 0.1 274);
+  --color-periwinkle-ink: oklch(19% 0.035 274);
+  --color-apricot: oklch(83% 0.095 62);
+  --color-error: oklch(72% 0.15 27);
 }
 
-body {
-  background: var(--color-paper);
-  color: var(--color-ink);
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* shadcn/ui semantic colours, mapped onto the Dusk palette.
+   `muted` is a subdued background; `muted-foreground` is subdued text. */
+:root {
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+  --card: var(--color-paper-2);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-paper-2);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-periwinkle);
+  --primary-foreground: var(--color-periwinkle-ink);
+  --secondary: var(--color-paper-3);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-paper-2);
+  --muted-foreground: var(--color-muted-ink);
+  --accent: var(--color-paper-3);
+  --accent-foreground: var(--color-ink);
+  --destructive: var(--color-error);
+  --border: var(--color-rule);
+  --input: color-mix(in oklab, var(--color-ink) 15%, transparent);
+  --ring: var(--color-periwinkle);
+  --radius: 0.625rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
 }
