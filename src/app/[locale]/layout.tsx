@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { setupRouteLocale } from "@/i18n/setup-route-locale";
 import "../globals.css";
 
 type Props = Readonly<{
@@ -18,10 +18,7 @@ export const generateStaticParams = () =>
 export const generateMetadata = async ({
   params,
 }: Omit<Props, "children">): Promise<Metadata> => {
-  const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) {
-    return {};
-  }
+  const locale = setupRouteLocale((await params).locale);
   const t = await getTranslations({ locale, namespace: "Metadata" });
 
   return {
@@ -36,11 +33,7 @@ export const generateMetadata = async ({
 };
 
 export default async function LocaleLayout({ children, params }: Props) {
-  const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) {
-    notFound();
-  }
-  setRequestLocale(locale);
+  const locale = setupRouteLocale((await params).locale);
 
   return (
     <html lang={locale}>

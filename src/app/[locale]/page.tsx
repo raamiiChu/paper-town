@@ -1,16 +1,15 @@
 import { useLocale, useTranslations } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
 import { Link } from "@/i18n/navigation";
-import { type Locale, routing } from "@/i18n/routing";
+import { routing } from "@/i18n/routing";
+import { setupRouteLocale } from "@/i18n/setup-route-locale";
 
 type Props = Readonly<{
   params: Promise<{ locale: string }>;
 }>;
 
 export default function Home({ params }: Props) {
-  const { locale } = use(params);
-  setRequestLocale(locale as Locale);
+  setupRouteLocale(use(params).locale);
   const t = useTranslations("Home");
   const current = useLocale();
   const other = routing.locales.find((l) => l !== current);
