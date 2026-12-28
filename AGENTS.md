@@ -22,8 +22,9 @@ Run `pnpm lint && pnpm typecheck && pnpm build` before committing.
 
 ## Stack
 
-Next.js (App Router) + TypeScript, Tailwind CSS v4 (PostCSS), Biome, pnpm,
-deployed on Vercel. New packages go through the `add-dependency` skill.
+Next.js (App Router) + TypeScript, Tailwind CSS v4 (PostCSS), shadcn/ui on
+Base UI with lucide icons, Biome, pnpm, deployed on Vercel. New packages go
+through the `add-dependency` skill.
 
 ## Architecture decisions
 
@@ -41,6 +42,14 @@ deployed on Vercel. New packages go through the `add-dependency` skill.
 - Before adding a subtitle, helper line, status tag or hint, check whether
   position, grouping or the control itself already says it; add it only if
   removing it would leave the user unsure what to do.
+- Components come from shadcn/ui (`base-nova` style, on Base UI, icons from
+  lucide), set up in `components.json`. Add only the components a screen
+  needs with `pnpm exec shadcn add <name>` (the pinned devDependency); they
+  land in `src/components/ui/` and are ours to restyle.
+- shadcn colours (`primary`, `muted`, `border`, ...) are mapped onto the
+  Dusk palette in `src/app/globals.css`. Style with those or the Dusk tokens,
+  never with literal colours.
+- The app is always dark: `<html>` carries the `dark` class.
 
 ## Internationalisation
 

@@ -25,8 +25,8 @@ browser language.
 
 ## Stack
 
-Next.js (App Router), TypeScript, Tailwind CSS v4, next-intl (British English
-and Traditional Chinese), Biome, pnpm, Vercel.
+Next.js (App Router), TypeScript, Tailwind CSS v4, shadcn/ui (Base UI, lucide),
+next-intl (British English and Traditional Chinese), Biome, pnpm, Vercel.
 
 ## Credits
 
