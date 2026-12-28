@@ -46,7 +46,9 @@ deployed on Vercel. New packages go through the `add-dependency` skill.
   `getTranslations`, and the `Link` from `@/i18n/navigation`, not
   `next/link`, so links keep the locale.
 - Every page and layout under `src/app/[locale]/` calls
-  `setRequestLocale(locale)` so it can be rendered statically.
+  `setupRouteLocale(locale)` from `@/i18n/setup-route-locale` (it validates
+  the segment and calls `setRequestLocale`) so it can be rendered
+  statically. Client Components do not call it.
 - Shared scene URLs carry no locale (`/editor#...`): the proxy sends each
   visitor to their own language, and the browser keeps the `#` scene data
   across the redirect.
