@@ -1,0 +1,10 @@
+{
+  "Metadata": {
+    "title": "Paper Town",
+    "description": "A pop-up paper town editor built with three.js"
+  },
+  "Home": {
+    "title": "Paper Town",
+    "switchLocale": "中文"
+  }
+}

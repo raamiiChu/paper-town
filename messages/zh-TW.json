@@ -1,0 +1,10 @@
+{
+  "Metadata": {
+    "title": "Paper Town 紙藝小鎮",
+    "description": "用 three.js 做的立體紙藝小鎮編輯器"
+  },
+  "Home": {
+    "title": "Paper Town",
+    "switchLocale": "English"
+  }
+}
