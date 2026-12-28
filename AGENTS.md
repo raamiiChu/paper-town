@@ -34,6 +34,14 @@ deployed on Vercel. New packages go through the `add-dependency` skill.
   loaded with `dynamic(..., { ssr: false })`; the kit touches `window`,
   `document` and WebGL.
 
+## UI
+
+- Avoid unnecessary secondary labels and descriptions. Let the layout do the
+  explaining.
+- Before adding a subtitle, helper line, status tag or hint, check whether
+  position, grouping or the control itself already says it; add it only if
+  removing it would leave the user unsure what to do.
+
 ## Internationalisation
 
 - next-intl with short locale prefixes in the URL: `/en/...` for `en-GB`
